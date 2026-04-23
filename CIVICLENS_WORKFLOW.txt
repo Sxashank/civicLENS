@@ -1,0 +1,139 @@
+================================================================================
+              CIVICLENS — PROJECT WORKFLOW & TECH STACK BREAKDOWN
+              AI-Powered Smart City Civic Issue Reporting Platform
+================================================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1 — TECH STACK AT A GLANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  LAYER             TECHNOLOGY                    PURPOSE
+  ─────────────     ──────────────────────────    ──────────────────────────────
+  Frontend UI       React 18 + Vite               Component-based SPA framework
+  Routing           React Router DOM v6            Client-side page navigation
+  HTTP Client       Axios                          API calls with auto token injection
+  Charts            Recharts                       Bar / Pie / Radar analytics charts
+  Notifications     React Hot Toast               Pop-up toast alerts (Premium design)
+  Icons             Lucide React                  SVG icon library
+  Styling           Vanilla CSS (Glassmorphism)    Premium Dark Design System
+  Fonts             Inter + Space Grotesk         Modern Typography
+  ─────────────     ──────────────────────────    ──────────────────────────────
+  Backend           Node.js + Express.js           REST API server (Port 5001)
+  Database          SQLite (better-sqlite3)        File-based persistent storage
+  Authentication    JWT + bcryptjs                 Secure session management
+  Task Scheduler    node-cron                      SLA escalation (30m cycles)
+  Data Services     Multer (Uploads) + UUID        Asset & Identity management
+  ─────────────     ──────────────────────────    ──────────────────────────────
+  Machine Learning  Python 3.14 (ML Stack)          Tactical Intelligence Suite (Port 5002)
+  Vision Check      OpenAI CLIP                   Zero-shot image-text mismatch detection
+  Clustering        DBSCAN (Scikit-Learn)          Spatial deduplication
+  Triage            Random Forest Classifier       Priority-based automated routing
+  Classification    Linear SVC (Trained on 311)   Automated category routing
+  Env Management    Conda / venv                  Isolation for ML dependencies
+  ─────────────     ──────────────────────────    ──────────────────────────────
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2 — SYSTEM ARCHITECTURE (Production Ready)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                         CITIZEN / ADMIN BROWSER                        │
+  │   React 18 (Vite)  ─────────  http://localhost:3000                     │
+  │   ┌─────────────────┐  ┌──────────────────────────────────────────────┐ │
+  │   │  Citizen Dashboard│  │           Admin Control Panel                │ │
+  │   │  - Live Report  │  │  - Strategic Queue  - Workforce Dashboard    │ │
+  │   │  - Help/Resolve │  │  - Analytics Dash   - Audit Trail/Comments  │ │
+  │   └────────┬────────┘  └──────────────┬───────────────────────────────┘ │
+  └────────────┼──────────────────────────┼───────────────────────────────┘
+               │  REST API (Axios)         │  WS (Live States)
+               ▼                           ▼
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                    EXPRESS.JS BACKEND SERVER (5001)                     │
+  │  GET /api/issues   POST /api/issues/logs   PATCH /api/issues/:id/status │
+  │                                                                         │
+  │  - SQLite Database Bridge (civiclens.db)                                │
+  │  - SLA Escalation Engine (L1 -> L2 -> L3)                               │
+  │  - Audit Trail Engine (Persistent Comments)                             │
+  └──────────┬────────────────────┬────────────────────────────────────────┘
+             │                    │
+      ┌──────▼──────┐      ┌──────▼──────────────────────────────────┐
+      │  SQLite DB   │      │        ML PYTHON SERVICE (5002)          │
+      │ civiclens.db │      │    (Mismatch + Clustering + Classify)    │
+      │              │      │                                          │
+      │ Audit Log    │      │ - CLIP: Verification of user images      │
+      │ Workforce    │      │ - DBSCAN: Merges nearby 311 reports      │
+      │ Issues       │      │ - SVC: Auto-categorizes text
+      - Triage: Automated priority dispatch routing             │
+      └──────────────┘      └──────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3 — COMPLETE USER WORKFLOW (AI-INTEGRATED)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WORKFLOW A: CITIZEN REPORTING & AI VERIFICATION
+────────────────────────────────────────────────────────────
+1. CAPTURE: Citizen captures a live photo and provides a description.
+2. UPLOAD: Backend saves bytes to /uploads and triggers the ML pipeline.
+3. MISMATCH CHECK (CLIP):
+   - AI compares the photo against the description.
+   - If mismatch (e.g., photo of a cat labeled "pothole"), report is flagged.
+   - Integrity_score and match_probability are saved to the DB.
+4. CLUSTERING (DBSCAN):
+   - System checks if this report is spatially near another active report.
+   - Merges into a "Super Issue" to avoid redundant field dispatches.
+5. TRIAGE (Random Forest):
+   - System evaluates location density, traffic, and landmarks.
+   - Routes issue to "Emergency Response", "Priority Dispatch", or "Standard Queue".
+6. FEEDBACK: Citizen sees "AI Verified" or "Under Review" based on ML scores.
+
+WORKFLOW B: ADMIN DISPATCH & AUDIT TRAIL
+────────────────────────────────────────────────────────────
+1. ANALYZE: Admin views the Strategic Queue (sorted by ML_Severity * Upvotes).
+2. COMMENT: Admin clicks "Update status" and posts a persistent update via the new Audit Log engine.
+3. OPTIMIZE: Workforce optimization model suggests the best leader based on current load and experience level.
+4. DISPATCH: Admin assigns the suggested leader. Toast notification confirms dispatch.
+5. RESOLVE: Citizen and Admin see the issue move to the Dynamic Archive.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 4 — DATABASE SCHEMA UPDATES (SQLite)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  TABLE: audit_log (ENHANCED)
+  ─────────────────────────────────────────────────────────────────
+  id          INTEGER PRIMARY KEY
+  issue_id    TEXT    FK -> issues.id
+  action      TEXT    Updated status | Comment Added | ML Flagged
+  actor_name  TEXT    e.g., "System Admin" or "AI Monitor"
+  notes       TEXT    The persistent comment/update content
+  created_at  TEXT    Timestamp
+
+  TABLE: issues (ML METADATA)
+  ─────────────────────────────────────────────────────────────────
+  ... existing fields ...
+  mismatch_detected   INT   (0 or 1)
+  match_probability   REAL  (0-1 scale)
+  is_super_issue      INT   (0 or 1)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 5 — API ENDPOINTS REFERENCE (LATEST)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ISSUES & LOGS
+    POST   /api/issues/:id/logs   Post a new update/comment to an issue
+    GET    /api/issues/:id        Retrieve issue + its persistent audit trail
+    GET    /api/archive           Search/Filter historical records with real stats
+
+  ML SERVICE (INTERNAL BRIDGE)
+    POST   /ml/verify             Trigger CLIP mismatch detection
+    POST   /ml/cluster            Trigger DBSCAN spatial grouping
+    POST   /ml/triage             Trigger Random Forest priority triage
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 6 — STARTUP INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. START ML ENGINE: `npx ml-stack start` (Runs on 5002)
+2. START BACKEND: `cd backend && node server.js` (Runs on 5001)
+3. START FRONTEND: `cd civiclens && npm run dev` (Runs on 3000)
+
+**CIVICLENS: MISSION CRITICAL MUNICIPAL INTELLIGENCE READY.**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
