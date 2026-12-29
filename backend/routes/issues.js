@@ -294,6 +294,21 @@ router.get('/stats/summary', requireAuth, (req, res) => {
   res.json(stats);
 });
 
+// Must come before /:id, or "clusters" is read as the id of an issue
+router.get('/clusters', requireAuth, async (req, res) => {
+    try {
+      const issues = db.prepare('SELECT id, lat, lng, category FROM issues WHERE status != ?').all('Resolved');
+      
+      const axios = require('axios');
+      const mlRes = await axios.post('http://localhost:5002/cluster/issues', { issues }, { timeout: 5000 });
+      
+      res.json(mlRes.data.clusters || []);
+    } catch (err) {
+      console.error('[Issues] Clustering error:', err.message);
+      res.json([]); // Fallback to empty clusters
+    }
+});
+
 // ========================
 // GET /api/issues/:id
 // ========================
@@ -386,20 +401,6 @@ router.get('/:id/recommend-worker', requireAuth, requireRole('admin', 'zoneadmin
     console.error('Recommendation error:', err.message);
     res.status(500).json({ error: 'ML Intelligence Service unavailable' });
   }
-});
-
-router.get('/clusters', requireAuth, async (req, res) => {
-    try {
-      const issues = db.prepare('SELECT id, lat, lng, category FROM issues WHERE status != ?').all('Resolved');
-      
-      const axios = require('axios');
-      const mlRes = await axios.post('http://localhost:5002/cluster/issues', { issues }, { timeout: 5000 });
-      
-      res.json(mlRes.data.clusters || []);
-    } catch (err) {
-      console.error('[Issues] Clustering error:', err.message);
-      res.json([]); // Fallback to empty clusters
-    }
 });
 
 // ========================
